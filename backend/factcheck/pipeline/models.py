@@ -71,6 +71,7 @@ def roman_urdu():
 
     name, revision = settings.FACTGUARD["ROMAN_URDU_MODEL"], settings.FACTGUARD["ROMAN_URDU_REVISION"]
     device = _device()
-    tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
+    # Saved by transformers 5 with a list here, which version 4 cannot read. The tokens are also in tokenizer.json.
+    tokenizer = AutoTokenizer.from_pretrained(name, revision=revision, extra_special_tokens={})
     model = AutoModelForCausalLM.from_pretrained(name, revision=revision, torch_dtype="auto").to(device).eval()
     return tokenizer, model, device
