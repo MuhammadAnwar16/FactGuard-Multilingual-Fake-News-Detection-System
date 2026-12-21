@@ -68,18 +68,21 @@ class Command(BaseCommand):
             rows = [r for r in csv.DictReader(f) if r["split"] == split]
         documents = self.gather(rows, split)
         no_web = 0
-        details = []
+        details, judged = [], []
         for row, docs in zip(rows, documents, strict=True):
             no_web += not any(d.kind == "web" for d in docs)
             items = checker.judge(row["claim"], docs)
             verdict, confidence = checker.decide(items)
             details.append({**row, "predicted": verdict, "confidence": confidence})
+            judged.append({**row, "predicted": verdict, "confidence": confidence, "evidence": items})
             mark = "ok  " if verdict == row["label"] else "MISS"
             counts = Counter(e["stance"] for e in items)
             self.stdout.write(
                 f"{mark} {row['language']} {row['label']:10} -> {verdict:10} {confidence:.2f} "
                 f"+{counts['supports']} -{counts['contradicts']} ={counts['neutral']}  {row['claim']}"
             )
+        # The evidence behind each verdict, for working out why a claim was missed.
+        (CACHE / f"judged-{split}.json").write_text(json.dumps(judged, ensure_ascii=False, indent=1))
         pairs = [(d["label"], d["predicted"]) for d in details]
         result = {
             **summarise(pairs),

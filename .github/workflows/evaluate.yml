@@ -4,6 +4,12 @@ name: Evaluate
 
 on:
   workflow_dispatch:
+    inputs:
+      split:
+        description: Use dev while tuning, test for the final figure
+        type: choice
+        options: [test, dev]
+        default: test
 
 permissions:
   contents: read
@@ -17,18 +23,23 @@ jobs:
         working-directory: backend
     env:
       DJANGO_DEBUG: "true"
+      SPLIT: ${{ inputs.split }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install "$(grep '^torch' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-dev.txt
       - run: python manage.py download_models
       # Searches are saved as they succeed, so each retry only repeats the ones a source refused.
-      - run: for i in 1 2 3 4 5; do python manage.py evaluate claims && exit 0; sleep 60; done; exit 1
+      - run: for i in 1 2 3 4 5; do python manage.py evaluate claims --split "$SPLIT" && exit 0; sleep 60; done; exit 1
       - run: python manage.py evaluate nli
+        if: inputs.split == 'test'
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: evaluation
-          path: backend/factcheck/data/evaluation.json
+          path: |
+            backend/factcheck/data/evaluation.json
+            backend/factcheck/data/cache/

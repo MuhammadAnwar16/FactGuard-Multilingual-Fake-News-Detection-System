@@ -29,6 +29,23 @@ jobs:
           DJANGO_DEBUG: "true"
       - run: python manage.py test
 
+  # The unit tests use fakes, so check separately that the pinned AI libraries work together.
+  model-libraries:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "$(grep '^torch' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: >
+          python -c "from transformers import BertForTokenClassification, DebertaV2ForSequenceClassification,
+          XLMRobertaForSequenceClassification; import sentence_transformers"
+
   frontend:
     runs-on: ubuntu-latest
     defaults:
