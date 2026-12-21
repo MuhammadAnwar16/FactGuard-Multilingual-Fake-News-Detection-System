@@ -74,3 +74,109 @@ test,fr,TRUE,Victor Hugo est l'auteur des Misérables.
 test,fr,FALSE,La capitale de la Suisse est Genève.
 test,fr,TRUE,Le Mont Blanc est le plus haut sommet des Alpes.
 test,fr,FALSE,Louis Pasteur a découvert l'Amérique.
+dev,en,FALSE,Mount Kilimanjaro is located in Kenya.
+dev,en,FALSE,Isaac Newton invented the light bulb.
+dev,en,FALSE,Toronto is the capital of Canada.
+dev,en,FALSE,Lightning never strikes the same place twice.
+dev,en,FALSE,Vincent van Gogh painted the Mona Lisa.
+dev,en,FALSE,Antibiotics kill viruses.
+dev,en,FALSE,The Titanic sank in 1922.
+dev,en,TRUE,The blue whale is the largest animal on Earth.
+dev,en,TRUE,Canberra is the capital of Australia.
+dev,en,TRUE,Vitamin C deficiency causes scurvy.
+dev,en,TRUE,Nelson Mandela was the first Black president of South Africa.
+dev,en,UNVERIFIED,My uncle's shop closed early on Thursday because of the rain.
+dev,ur,FALSE,کراچی پاکستان کا دارالحکومت ہے۔
+dev,ur,FALSE,فیصل مسجد لاہور میں واقع ہے۔
+dev,ur,FALSE,عمران خان ہاکی کے کھلاڑی تھے۔
+dev,ur,FALSE,چاند سورج سے بڑا ہے۔
+dev,ur,FALSE,مینار پاکستان کراچی میں واقع ہے۔
+dev,ur,TRUE,بادشاہی مسجد لاہور میں واقع ہے۔
+dev,ur,TRUE,فاطمہ جناح محمد علی جناح کی بہن تھیں۔
+dev,ur,TRUE,پاکستان نے 1998 میں ایٹمی دھماکے کیے۔
+dev,ur,UNVERIFIED,میری خالہ نے پچھلے ہفتے نیا صوفہ خریدا۔
+dev,ar,FALSE,جدة هي عاصمة المملكة العربية السعودية.
+dev,ar,FALSE,اخترع ابن سينا الهاتف.
+dev,ar,FALSE,يقع المسجد الأقصى في مكة.
+dev,ar,TRUE,تقع البتراء في الأردن.
+dev,ar,TRUE,أم كلثوم مغنية مصرية.
+dev,hi,FALSE,कोलकाता भारत की राजधानी है।
+dev,hi,FALSE,लाल किला मुंबई में स्थित है।
+dev,hi,FALSE,अमिताभ बच्चन एक क्रिकेट खिलाड़ी हैं।
+dev,hi,TRUE,चंद्रयान-3 ने 2023 में चंद्रमा पर लैंडिंग की।
+dev,hi,TRUE,कुतुब मीनार दिल्ली में स्थित है।
+dev,es,FALSE,Barcelona es la capital de España.
+dev,es,FALSE,Frida Kahlo nació en Argentina.
+dev,es,FALSE,Los murciélagos son ciegos.
+dev,es,TRUE,La Alhambra está en Granada.
+dev,es,TRUE,Simón Bolívar nació en Caracas.
+dev,fr,FALSE,Lyon est la capitale de la France.
+dev,fr,FALSE,Albert Camus a écrit Madame Bovary.
+dev,fr,FALSE,La Lune est une étoile.
+dev,fr,TRUE,Le Louvre se trouve à Paris.
+dev,fr,TRUE,Claude Debussy était un compositeur français.
+dev,fr,UNVERIFIED,Mon voisin a repeint sa porte en bleu samedi dernier.
+holdout,en,TRUE,The heart pumps blood through the body.
+holdout,en,TRUE,J. K. Rowling wrote the Harry Potter books.
+holdout,en,TRUE,Tokyo is the capital of Japan.
+holdout,en,TRUE,The Great Fire of London happened in 1666.
+holdout,en,TRUE,Insulin is used to treat diabetes.
+holdout,en,TRUE,Venus is the hottest planet in the Solar System.
+holdout,en,TRUE,The Sahara is located in Africa.
+holdout,en,FALSE,Istanbul is the capital of Turkey.
+holdout,en,FALSE,Charles Dickens wrote Pride and Prejudice.
+holdout,en,FALSE,The Second World War ended in 1918.
+holdout,en,FALSE,Garlic cures HIV.
+holdout,en,FALSE,Goldfish have a memory of only three seconds.
+holdout,en,FALSE,The Statue of Liberty is located in Chicago.
+holdout,en,FALSE,Ludwig van Beethoven composed The Magic Flute.
+holdout,en,FALSE,Sharks are mammals.
+holdout,en,FALSE,Cracking your knuckles causes arthritis.
+holdout,en,FALSE,Steve Jobs founded Microsoft.
+holdout,en,UNVERIFIED,My cousin's laptop stopped working on Monday evening.
+holdout,en,UNVERIFIED,The café near our office changed its curtains yesterday.
+holdout,ur,TRUE,پشاور خیبر پختونخوا کا دارالحکومت ہے۔
+holdout,ur,TRUE,نانگا پربت پاکستان میں واقع ہے۔
+holdout,ur,TRUE,فیض احمد فیض ایک شاعر تھے۔
+holdout,ur,TRUE,اردو پاکستان کی قومی زبان ہے۔
+holdout,ur,TRUE,موہنجو داڑو سندھ میں واقع ہے۔
+holdout,ur,FALSE,کوئٹہ پنجاب کا دارالحکومت ہے۔
+holdout,ur,FALSE,ماؤنٹ ایورسٹ پاکستان میں واقع ہے۔
+holdout,ur,FALSE,وسیم اکرم فٹ بال کے کھلاڑی تھے۔
+holdout,ur,FALSE,مرزا غالب نے بلب ایجاد کیا۔
+holdout,ur,FALSE,بنگلہ دیش 1947 میں پاکستان سے الگ ہوا۔
+holdout,ur,FALSE,شاہ جہاں نے بادشاہی مسجد تعمیر کروائی۔
+holdout,ur,UNVERIFIED,میرے بھائی نے آج صبح دو کپ چائے پی۔
+holdout,ar,TRUE,بغداد هي عاصمة العراق.
+holdout,ar,TRUE,يقع برج خليفة في دبي.
+holdout,ar,TRUE,محمود درويش شاعر فلسطيني.
+holdout,ar,TRUE,يتكون الماء من الهيدروجين والأكسجين.
+holdout,ar,FALSE,الدار البيضاء هي عاصمة المغرب.
+holdout,ar,FALSE,محمد صلاح لاعب كرة سلة.
+holdout,ar,FALSE,يقع البحر الميت في تونس.
+holdout,ar,FALSE,القمر أكبر من الأرض.
+holdout,hi,TRUE,जयपुर राजस्थान की राजधानी है।
+holdout,hi,TRUE,लता मंगेशकर एक गायिका थीं।
+holdout,hi,TRUE,भारत ने 2011 का क्रिकेट विश्व कप जीता।
+holdout,hi,TRUE,स्वर्ण मंदिर अमृतसर में स्थित है।
+holdout,hi,FALSE,चेन्नई महाराष्ट्र की राजधानी है।
+holdout,hi,FALSE,विराट कोहली एक गायक हैं।
+holdout,hi,FALSE,गेटवे ऑफ इंडिया दिल्ली में स्थित है।
+holdout,hi,FALSE,मंगल सौरमंडल का सबसे बड़ा ग्रह है।
+holdout,es,TRUE,Lima es la capital del Perú.
+holdout,es,TRUE,Pablo Neruda ganó el Premio Nobel de Literatura.
+holdout,es,TRUE,La Sagrada Familia está en Barcelona.
+holdout,es,TRUE,El corazón humano tiene cuatro cavidades.
+holdout,es,FALSE,Guadalajara es la capital de México.
+holdout,es,FALSE,Rafael Nadal es un jugador de baloncesto.
+holdout,es,FALSE,El río Amazonas está en Europa.
+holdout,es,FALSE,Cristóbal Colón llegó a América en 1592.
+holdout,es,UNVERIFIED,Mi vecina plantó tres rosales el domingo pasado.
+holdout,fr,TRUE,Bruxelles est la capitale de la Belgique.
+holdout,fr,TRUE,Molière a écrit Le Malade imaginaire.
+holdout,fr,TRUE,La tour Eiffel a été inaugurée en 1889.
+holdout,fr,TRUE,Zinédine Zidane est un ancien footballeur.
+holdout,fr,FALSE,Marseille est la capitale de l'Italie.
+holdout,fr,FALSE,Napoléon est mort en 1901.
+holdout,fr,FALSE,Émile Zola a composé le Boléro.
+holdout,fr,FALSE,Les araignées sont des insectes.
