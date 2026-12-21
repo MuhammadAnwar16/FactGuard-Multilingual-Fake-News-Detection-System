@@ -139,12 +139,34 @@ cd ../frontend
 npm test && npm run lint
 ```
 
-**Accuracy has not been measured yet for this version.** [`claims.csv`](backend/factcheck/data/claims.csv) holds 75 labelled claims in six languages: 21 `dev` rows for tuning and 54 `test` rows for the final figure. `evaluate` writes `backend/factcheck/data/evaluation.json`, and the Method page on the website shows the results once that file exists.
+**On 54 test claims, FactGuard gave the right answer for 39 (72%).** When it said "supported" or "contradicted", it was right for 36 of 47 (77%). Measured on 21 December 2026 with live sources.
+
+| Correct answer | Said supported | Said contradicted | Said not verified |
+|---|---|---|---|
+| Supported (25) | **24** | 1 | 0 |
+| Contradicted (25) | 9 | **12** | 4 |
+| Not verifiable (4) | 0 | 1 | **3** |
+
+**Its main weakness is false claims: 9 of 25 came back as "supported".** Examples are "the Sun goes around the Earth" in Urdu and "the Earth is flat" in French. Read the sources before trusting a "supported" result.
+
+| Language | Whole claims | Comparison model alone (XNLI, 300 each) |
+|---|---|---|
+| English | 14 of 19 | 87% |
+| Urdu | 8 of 11 | 72% |
+| Arabic | 5 of 6 | 75% |
+| Hindi | 3 of 6 | 75% |
+| Spanish | 5 of 6 | 80% |
+| French | 4 of 6 | 80% |
+
+This is a small test of mostly well-known facts and rumours, so the figures are rough, especially for a single language. Web search returned nothing for 20 of the 54 claims, which then relied on Wikipedia alone. Results also change as sources change.
+
+[`claims.csv`](backend/factcheck/data/claims.csv) holds 75 labelled claims: 21 `dev` rows, used for tuning, and these 54 `test` rows, run once after the settings were fixed. Every answer is in [`evaluation.json`](backend/factcheck/data/evaluation.json), and the Method page on the website shows the same results.
 
 You can also run it on GitHub without downloading anything: open the Actions tab, choose **Evaluate**, and start it.
 
 ## Limits
 
+- It often accepts false claims as supported: 9 of 25 in the test above.
 - It reports what sources say. If they are wrong or silent, so is FactGuard.
 - An article that quotes a rumour to debunk it can be misread as supporting it.
 - Breaking news, sarcasm, exact figures and claims with several parts are hard for it.

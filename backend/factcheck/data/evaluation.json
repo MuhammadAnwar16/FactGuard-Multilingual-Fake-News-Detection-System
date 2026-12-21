@@ -1,0 +1,484 @@
+{
+  "claims": {
+    "date": "2026-12-21",
+    "n": 54,
+    "accuracy": 0.7222,
+    "decided": 47,
+    "accuracy_when_decided": 0.766,
+    "macro_f1": 0.6628,
+    "claims_without_web_results": 20,
+    "by_language": {
+      "en": {
+        "n": 19,
+        "accuracy": 0.7368,
+        "decided": 16,
+        "accuracy_when_decided": 0.75
+      },
+      "ur": {
+        "n": 11,
+        "accuracy": 0.7273,
+        "decided": 10,
+        "accuracy_when_decided": 0.7
+      },
+      "ar": {
+        "n": 6,
+        "accuracy": 0.8333,
+        "decided": 5,
+        "accuracy_when_decided": 1.0
+      },
+      "hi": {
+        "n": 6,
+        "accuracy": 0.5,
+        "decided": 5,
+        "accuracy_when_decided": 0.6
+      },
+      "es": {
+        "n": 6,
+        "accuracy": 0.8333,
+        "decided": 5,
+        "accuracy_when_decided": 1.0
+      },
+      "fr": {
+        "n": 6,
+        "accuracy": 0.6667,
+        "decided": 6,
+        "accuracy_when_decided": 0.6667
+      }
+    },
+    "confusion": {
+      "TRUE": {
+        "TRUE": 24,
+        "FALSE": 1,
+        "UNVERIFIED": 0
+      },
+      "FALSE": {
+        "TRUE": 9,
+        "FALSE": 12,
+        "UNVERIFIED": 4
+      },
+      "UNVERIFIED": {
+        "TRUE": 0,
+        "FALSE": 1,
+        "UNVERIFIED": 3
+      }
+    },
+    "claims": [
+      {
+        "language": "en",
+        "claim": "Mount Everest is the highest mountain above sea level.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "en",
+        "claim": "5G mobile networks spread COVID-19.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 0.7199
+      },
+      {
+        "language": "en",
+        "claim": "Malala Yousafzai won the Nobel Peace Prize in 2014.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.7084
+      },
+      {
+        "language": "en",
+        "claim": "Humans only use ten percent of their brains.",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 0.7836
+      },
+      {
+        "language": "en",
+        "claim": "The Amazon rainforest is mostly located in Brazil.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.7657
+      },
+      {
+        "language": "en",
+        "claim": "The Apollo 11 Moon landing was faked by NASA.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 0.7032
+      },
+      {
+        "language": "en",
+        "claim": "Smoking causes lung cancer.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.7942
+      },
+      {
+        "language": "en",
+        "claim": "The MMR vaccine causes autism.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      },
+      {
+        "language": "en",
+        "claim": "The Berlin Wall fell in 1989.",
+        "label": "TRUE",
+        "predicted": "FALSE",
+        "confidence": 0.7121
+      },
+      {
+        "language": "en",
+        "claim": "Napoleon Bonaparte was born in Paris.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 0.7314
+      },
+      {
+        "language": "en",
+        "claim": "Jupiter is the largest planet in the Solar System.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "en",
+        "claim": "Drinking bleach cures COVID-19.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      },
+      {
+        "language": "en",
+        "claim": "Quaid-e-Azam Muhammad Ali Jinnah was the first Governor-General of Pakistan.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.7051
+      },
+      {
+        "language": "en",
+        "claim": "Climate change is a hoax invented by China.",
+        "label": "FALSE",
+        "predicted": "UNVERIFIED",
+        "confidence": 0.5318
+      },
+      {
+        "language": "en",
+        "claim": "Albert Einstein won the Nobel Prize for the theory of relativity.",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "en",
+        "claim": "The human body has 206 bones in adulthood.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "en",
+        "claim": "The bakery on my street sold forty loaves of bread this morning.",
+        "label": "UNVERIFIED",
+        "predicted": "FALSE",
+        "confidence": 0.749
+      },
+      {
+        "language": "en",
+        "claim": "Sara's cousin will move to a new flat next spring.",
+        "label": "UNVERIFIED",
+        "predicted": "UNVERIFIED",
+        "confidence": 0.0
+      },
+      {
+        "language": "en",
+        "claim": "Our maths teacher prefers tea to coffee.",
+        "label": "UNVERIFIED",
+        "predicted": "UNVERIFIED",
+        "confidence": 0.0
+      },
+      {
+        "language": "ur",
+        "claim": "کراچی پاکستان کا سب سے بڑا شہر ہے۔",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "پاکستان 1965 میں آزاد ہوا۔",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "عبدالسلام نے طبیعیات کا نوبل انعام جیتا۔",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "بابر اعظم فٹ بال کے کھلاڑی ہیں۔",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "دریائے سندھ پاکستان کا سب سے لمبا دریا ہے۔",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "قائد اعظم محمد علی جناح لندن میں پیدا ہوئے۔",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "بینظیر بھٹو پاکستان کی وزیر اعظم تھیں۔",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "سورج زمین کے گرد گھومتا ہے۔",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ur",
+        "claim": "تاج محل پاکستان میں واقع ہے۔",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 0.7852
+      },
+      {
+        "language": "ur",
+        "claim": "پاکستان نے 1992 کا کرکٹ ورلڈ کپ جیتا۔",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.775
+      },
+      {
+        "language": "ur",
+        "claim": "میرے پڑوسی نے کل نئی سائیکل خریدی۔",
+        "label": "UNVERIFIED",
+        "predicted": "UNVERIFIED",
+        "confidence": 0.0
+      },
+      {
+        "language": "ar",
+        "claim": "نهر النيل يمر عبر السودان.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ar",
+        "claim": "الرياض هي عاصمة الإمارات العربية المتحدة.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ar",
+        "claim": "نجيب محفوظ حصل على جائزة نوبل في الأدب.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.7826
+      },
+      {
+        "language": "ar",
+        "claim": "تقع أهرامات الجيزة في المغرب.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ar",
+        "claim": "استضافت قطر كأس العالم 2022.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "ar",
+        "claim": "الشمس كوكب.",
+        "label": "FALSE",
+        "predicted": "UNVERIFIED",
+        "confidence": 0.5073
+      },
+      {
+        "language": "hi",
+        "claim": "महात्मा गांधी का जन्म पोरबंदर में हुआ था।",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.7041
+      },
+      {
+        "language": "hi",
+        "claim": "भारत 1950 में स्वतंत्र हुआ।",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 0.6136
+      },
+      {
+        "language": "hi",
+        "claim": "गंगा नदी बंगाल की खाड़ी में गिरती है।",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.8294
+      },
+      {
+        "language": "hi",
+        "claim": "सचिन तेंदुलकर एक फुटबॉल खिलाड़ी हैं।",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 0.8273
+      },
+      {
+        "language": "hi",
+        "claim": "रवीन्द्रनाथ टैगोर को साहित्य का नोबेल पुरस्कार मिला।",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.8387
+      },
+      {
+        "language": "hi",
+        "claim": "माउंट एवरेस्ट भारत में स्थित है।",
+        "label": "FALSE",
+        "predicted": "UNVERIFIED",
+        "confidence": 0.5911
+      },
+      {
+        "language": "es",
+        "claim": "Miguel de Cervantes escribió Don Quijote de la Mancha.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "es",
+        "claim": "Lionel Messi nació en Brasil.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      },
+      {
+        "language": "es",
+        "claim": "España ganó la Copa Mundial de Fútbol de 2010.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "es",
+        "claim": "Las vacunas contienen microchips para rastrear a la población.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 0.6976
+      },
+      {
+        "language": "es",
+        "claim": "Machu Picchu se encuentra en Perú.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "es",
+        "claim": "Pablo Picasso pintó La noche estrellada.",
+        "label": "FALSE",
+        "predicted": "UNVERIFIED",
+        "confidence": 0.5338
+      },
+      {
+        "language": "fr",
+        "claim": "La Révolution française a commencé en 1789.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "fr",
+        "claim": "La Terre est plate.",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 0.7574
+      },
+      {
+        "language": "fr",
+        "claim": "Victor Hugo est l'auteur des Misérables.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 0.8315
+      },
+      {
+        "language": "fr",
+        "claim": "La capitale de la Suisse est Genève.",
+        "label": "FALSE",
+        "predicted": "TRUE",
+        "confidence": 0.6151
+      },
+      {
+        "language": "fr",
+        "claim": "Le Mont Blanc est le plus haut sommet des Alpes.",
+        "label": "TRUE",
+        "predicted": "TRUE",
+        "confidence": 1.0
+      },
+      {
+        "language": "fr",
+        "claim": "Louis Pasteur a découvert l'Amérique.",
+        "label": "FALSE",
+        "predicted": "FALSE",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "nli": {
+    "date": "2026-12-21",
+    "model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "dataset": "XNLI test",
+    "accuracy": 0.7817,
+    "by_language": {
+      "en": {
+        "n": 300,
+        "accuracy": 0.87,
+        "macro_f1": 0.87
+      },
+      "ur": {
+        "n": 300,
+        "accuracy": 0.72,
+        "macro_f1": 0.7199
+      },
+      "ar": {
+        "n": 300,
+        "accuracy": 0.7533,
+        "macro_f1": 0.7531
+      },
+      "hi": {
+        "n": 300,
+        "accuracy": 0.7467,
+        "macro_f1": 0.7472
+      },
+      "es": {
+        "n": 300,
+        "accuracy": 0.7967,
+        "macro_f1": 0.7982
+      },
+      "fr": {
+        "n": 300,
+        "accuracy": 0.8033,
+        "macro_f1": 0.8023
+      }
+    }
+  }
+}

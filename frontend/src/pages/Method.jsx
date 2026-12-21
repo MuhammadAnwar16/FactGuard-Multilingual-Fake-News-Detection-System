@@ -132,6 +132,12 @@ export default function Method() {
         <h2 className="text-2xl">Where it goes wrong</h2>
         <ul className="mt-3 list-disc space-y-2 ps-6">
           <li>It judges what sources say, not what is true. If the sources are wrong or missing, so is the answer.</li>
+          {claims && (
+            <li>
+              It often accepts false claims. In the test above, {claims.confusion.FALSE.TRUE} false claims came back as
+              “supported”, so read the sources before trusting that answer.
+            </li>
+          )}
           <li>An article that quotes a rumour in order to debunk it can be misread as supporting the rumour.</li>
           <li>Sarcasm, exact figures and claims with several parts are difficult. Check one statement at a time.</li>
           <li>Roman Urdu is converted to Urdu script first, and that can change a word. Check how it was read.</li>

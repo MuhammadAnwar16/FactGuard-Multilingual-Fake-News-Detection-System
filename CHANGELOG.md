@@ -10,6 +10,7 @@ A rewrite. The previous version moved to [`legacy/`](legacy).
 - Roman Urdu, converted to Urdu script with the result shown to the user
 - Guest use without an account, with private history
 - Labelled claims in six languages and a command that measures accuracy
+- Measured accuracy: 72% on 54 test claims, with every answer published
 - Automated tests and continuous integration
 
 ### Changed
