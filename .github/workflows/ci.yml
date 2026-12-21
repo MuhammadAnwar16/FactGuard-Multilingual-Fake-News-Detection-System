@@ -44,7 +44,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: >
           python -c "from transformers import BertForTokenClassification, DebertaV2ForSequenceClassification,
-          XLMRobertaForSequenceClassification; import sentence_transformers"
+          Qwen2ForCausalLM, XLMRobertaForSequenceClassification; import peft, sentence_transformers"
 
   frontend:
     runs-on: ubuntu-latest

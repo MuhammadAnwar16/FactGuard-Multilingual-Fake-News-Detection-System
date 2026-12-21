@@ -7,6 +7,7 @@ A rewrite. The previous version moved to [`legacy/`](legacy).
 ### Added
 - Fact-checking pipeline that runs locally with public models and live sources
 - Supporting and contradicting passages side by side, with links
+- Roman Urdu, converted to Urdu script with the result shown to the user
 - Guest use without an account, with private history
 - Labelled claims in six languages and a command that measures accuracy
 - Measured accuracy: 72% on 54 test claims, with every answer published

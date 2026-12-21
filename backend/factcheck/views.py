@@ -8,7 +8,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .models import Check
-from .pipeline import checker
+from .pipeline import checker, roman_urdu
 from .serializers import AnalyzeRequestSerializer, CheckSerializer
 
 logger = logging.getLogger(__name__)
@@ -38,6 +38,11 @@ class AnalyzeView(APIView):
         body.is_valid(raise_exception=True)
         try:
             result = checker.check(body.validated_data["text"], body.validated_data.get("compare_to", ""))
+        except roman_urdu.Unreadable:
+            return Response(
+                {"detail": "This looks like Roman Urdu that could not be read reliably. Write it in Urdu script."},
+                status=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            )
         except checker.SourcesUnavailable:
             return Response(
                 {"detail": "None of the sources could be reached, so the claim was not checked. Try again shortly."},

@@ -6,12 +6,13 @@ import { readFile } from "../lib/readFile";
 const MAX = 1000;
 const EXAMPLES = [
   { lang: "ur", text: "تاج محل پاکستان میں واقع ہے۔" },
+  { lang: "ur-Latn", text: "Quaid e Azam Karachi mein paida huay thay" },
   { lang: "en", text: "Humans only use ten percent of their brains." },
   { lang: "ar", text: "استضافت قطر كأس العالم 2022." },
 ];
 
-export default function ClaimForm({ onSubmit, busy }) {
-  const [text, setText] = useState("");
+export default function ClaimForm({ onSubmit, busy, initialText = "" }) {
+  const [text, setText] = useState(initialText);
   const [compare, setCompare] = useState("");
   const [reading, setReading] = useState("");
   const [error, setError] = useState("");
