@@ -170,4 +170,4 @@ Built by Muhammad Anwar, Asfandyar Shabbir and Anamta Nadeem as a final year pro
 
 ## License
 
-No license has been chosen yet, so the usual copyright rules apply. Please ask before reusing the code.
+[MIT](LICENSE). The AI models are downloaded separately and have their own licenses, linked in the table above.
