@@ -1,0 +1,76 @@
+split,language,label,claim
+dev,en,TRUE,The Great Barrier Reef is located off the coast of Australia.
+dev,en,FALSE,The Eiffel Tower is located in Berlin.
+dev,en,FALSE,COVID-19 vaccines cause infertility.
+dev,en,TRUE,Water ice has been found on the Moon.
+dev,en,FALSE,The Great Wall of China is visible to the naked eye from the Moon.
+dev,en,TRUE,Penicillin was discovered by Alexander Fleming.
+dev,en,FALSE,Thomas Edison invented the telephone.
+dev,en,TRUE,Pakistan became independent in 1947.
+dev,en,UNVERIFIED,My neighbour bought a red bicycle last Tuesday.
+dev,ur,TRUE,اسلام آباد پاکستان کا دارالحکومت ہے۔
+dev,ur,FALSE,لاہور بھارت کا دارالحکومت ہے۔
+dev,ur,TRUE,کے ٹو دنیا کا دوسرا بلند ترین پہاڑ ہے۔
+dev,ur,FALSE,علامہ اقبال نے ٹیلی فون ایجاد کیا۔
+dev,ar,TRUE,القاهرة هي عاصمة مصر.
+dev,ar,FALSE,يقع برج إيفل في لندن.
+dev,hi,TRUE,ताजमहल आगरा में स्थित है।
+dev,hi,FALSE,मुंबई भारत की राजधानी है।
+dev,es,TRUE,Gabriel García Márquez nació en Colombia.
+dev,es,FALSE,La capital de Argentina es Santiago.
+dev,fr,TRUE,Marie Curie a reçu deux prix Nobel.
+dev,fr,FALSE,La Joconde est exposée au musée du Prado.
+test,en,TRUE,Mount Everest is the highest mountain above sea level.
+test,en,FALSE,5G mobile networks spread COVID-19.
+test,en,TRUE,Malala Yousafzai won the Nobel Peace Prize in 2014.
+test,en,FALSE,Humans only use ten percent of their brains.
+test,en,TRUE,The Amazon rainforest is mostly located in Brazil.
+test,en,FALSE,The Apollo 11 Moon landing was faked by NASA.
+test,en,TRUE,Smoking causes lung cancer.
+test,en,FALSE,The MMR vaccine causes autism.
+test,en,TRUE,The Berlin Wall fell in 1989.
+test,en,FALSE,Napoleon Bonaparte was born in Paris.
+test,en,TRUE,Jupiter is the largest planet in the Solar System.
+test,en,FALSE,Drinking bleach cures COVID-19.
+test,en,TRUE,Quaid-e-Azam Muhammad Ali Jinnah was the first Governor-General of Pakistan.
+test,en,FALSE,Climate change is a hoax invented by China.
+test,en,FALSE,Albert Einstein won the Nobel Prize for the theory of relativity.
+test,en,TRUE,The human body has 206 bones in adulthood.
+test,en,UNVERIFIED,The bakery on my street sold forty loaves of bread this morning.
+test,en,UNVERIFIED,Sara's cousin will move to a new flat next spring.
+test,en,UNVERIFIED,Our maths teacher prefers tea to coffee.
+test,ur,TRUE,کراچی پاکستان کا سب سے بڑا شہر ہے۔
+test,ur,FALSE,پاکستان 1965 میں آزاد ہوا۔
+test,ur,TRUE,عبدالسلام نے طبیعیات کا نوبل انعام جیتا۔
+test,ur,FALSE,بابر اعظم فٹ بال کے کھلاڑی ہیں۔
+test,ur,TRUE,دریائے سندھ پاکستان کا سب سے لمبا دریا ہے۔
+test,ur,FALSE,قائد اعظم محمد علی جناح لندن میں پیدا ہوئے۔
+test,ur,TRUE,بینظیر بھٹو پاکستان کی وزیر اعظم تھیں۔
+test,ur,FALSE,سورج زمین کے گرد گھومتا ہے۔
+test,ur,FALSE,تاج محل پاکستان میں واقع ہے۔
+test,ur,TRUE,پاکستان نے 1992 کا کرکٹ ورلڈ کپ جیتا۔
+test,ur,UNVERIFIED,میرے پڑوسی نے کل نئی سائیکل خریدی۔
+test,ar,TRUE,نهر النيل يمر عبر السودان.
+test,ar,FALSE,الرياض هي عاصمة الإمارات العربية المتحدة.
+test,ar,TRUE,نجيب محفوظ حصل على جائزة نوبل في الأدب.
+test,ar,FALSE,تقع أهرامات الجيزة في المغرب.
+test,ar,TRUE,استضافت قطر كأس العالم 2022.
+test,ar,FALSE,الشمس كوكب.
+test,hi,TRUE,महात्मा गांधी का जन्म पोरबंदर में हुआ था।
+test,hi,FALSE,भारत 1950 में स्वतंत्र हुआ।
+test,hi,TRUE,गंगा नदी बंगाल की खाड़ी में गिरती है।
+test,hi,FALSE,सचिन तेंदुलकर एक फुटबॉल खिलाड़ी हैं।
+test,hi,TRUE,रवीन्द्रनाथ टैगोर को साहित्य का नोबेल पुरस्कार मिला।
+test,hi,FALSE,माउंट एवरेस्ट भारत में स्थित है।
+test,es,TRUE,Miguel de Cervantes escribió Don Quijote de la Mancha.
+test,es,FALSE,Lionel Messi nació en Brasil.
+test,es,TRUE,España ganó la Copa Mundial de Fútbol de 2010.
+test,es,FALSE,Las vacunas contienen microchips para rastrear a la población.
+test,es,TRUE,Machu Picchu se encuentra en Perú.
+test,es,FALSE,Pablo Picasso pintó La noche estrellada.
+test,fr,TRUE,La Révolution française a commencé en 1789.
+test,fr,FALSE,La Terre est plate.
+test,fr,TRUE,Victor Hugo est l'auteur des Misérables.
+test,fr,FALSE,La capitale de la Suisse est Genève.
+test,fr,TRUE,Le Mont Blanc est le plus haut sommet des Alpes.
+test,fr,FALSE,Louis Pasteur a découvert l'Amérique.
