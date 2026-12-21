@@ -59,8 +59,8 @@ The AI models are **not in this repository**. They download from Hugging Face on
 |---|---|
 | Python | 3.12 |
 | Node.js | 20.19 or newer |
-| Disk | About 6 GB: 3 GB of models, the rest Python and Node packages |
-| Memory | 8 GB or more suggested. A GPU is optional |
+| Disk | About 8 GB: 5 GB of models, the rest Python and Node packages |
+| Memory | 8 GB or more suggested. Roman Urdu needs about 3 GB of it. A GPU is optional |
 | Internet | Needed for setup and for every check, because evidence is searched live |
 | Accounts and API keys | None |
 
@@ -69,7 +69,7 @@ The AI models are **not in this repository**. They download from Hugging Face on
 | [mDeBERTa-v3-base-xnli-multilingual-nli-2mil7](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7) | Compares passages with the claim | 0.6 GB |
 | [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | Finds relevant passages | 0.5 GB |
 | [bert-base-multilingual-cased-ner-hrl](https://huggingface.co/Davlan/bert-base-multilingual-cased-ner-hrl) | Finds names | 0.7 GB |
-| [qwen3-0.6b-roman-urdu-to-urdu](https://huggingface.co/narjisb99/qwen3-0.6b-roman-urdu-to-urdu) | Converts Roman Urdu. Optional, on by default | 1.2 GB |
+| [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) with the [Roman Urdu adapter](https://huggingface.co/masoodd/qwen2.5-1.5b-roman-urdu-translit) by Masood Ahmed | Converts Roman Urdu. Optional, on by default | 3.2 GB |
 | [twitter-xlm-roberta-base-sentiment-multilingual](https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual) | Tone of the claim. Optional, off by default | 1.1 GB |
 
 These are existing public models, used as published. FactGuard does not train its own.
@@ -86,7 +86,7 @@ backend/.venv/bin/pip install -r backend/requirements.txt
 npm --prefix frontend install
 cp backend/.env.example backend/.env
 
-# 2. Download the models (3 GB, once)
+# 2. Download the models (5 GB, once)
 backend/.venv/bin/python backend/manage.py download_models
 
 # 3. Start the API and the website
@@ -104,7 +104,7 @@ Backend settings go in `backend/.env`. Frontend settings go in `frontend/.env.lo
 | `GOOGLE_FACTCHECK_API_KEY` | Published fact-checks as evidence |
 | `FIREBASE_PROJECT_ID` and `VITE_FIREBASE_*` | Accounts. Without them everyone is a guest with a private, per-browser history |
 | `DATABASE_URL` | PostgreSQL instead of SQLite |
-| `ROMAN_URDU_ENABLED` | On by default. Set to `false` to skip its 1.2 GB model |
+| `ROMAN_URDU_ENABLED` | On by default. Set to `false` to skip its 3.2 GB model |
 | `SENTIMENT_ENABLED` | The tone of the claim, shown as context (another 1.1 GB model) |
 
 ## API

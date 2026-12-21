@@ -66,12 +66,16 @@ def nli():
 
 @_once
 def roman_urdu():
-    """Return (tokenizer, model, device)."""
+    """Return (tokenizer, model, device): a general model with a small Roman Urdu adapter on top."""
+    from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    name, revision = settings.FACTGUARD["ROMAN_URDU_MODEL"], settings.FACTGUARD["ROMAN_URDU_REVISION"]
+    config = settings.FACTGUARD
+    name, revision = config["ROMAN_URDU_MODEL"], config["ROMAN_URDU_REVISION"]
     device = _device()
-    # Saved by transformers 5 with a list here, which version 4 cannot read. The tokens are also in tokenizer.json.
-    tokenizer = AutoTokenizer.from_pretrained(name, revision=revision, extra_special_tokens={})
-    model = AutoModelForCausalLM.from_pretrained(name, revision=revision, torch_dtype="auto").to(device).eval()
-    return tokenizer, model, device
+    tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
+    model = AutoModelForCausalLM.from_pretrained(name, revision=revision, torch_dtype="auto")
+    model = PeftModel.from_pretrained(
+        model, config["ROMAN_URDU_ADAPTER"], revision=config["ROMAN_URDU_ADAPTER_REVISION"]
+    )
+    return tokenizer, model.to(device).eval(), device

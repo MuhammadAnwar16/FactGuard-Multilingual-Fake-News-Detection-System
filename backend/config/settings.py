@@ -74,8 +74,10 @@ FACTGUARD = {
     "NLI_MODEL": os.getenv("NLI_MODEL", "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"),
     # Converts Roman Urdu to Urdu script. Pinned to a revision because it is a small third-party model.
     "ROMAN_URDU": env_bool("ROMAN_URDU_ENABLED", True),
-    "ROMAN_URDU_MODEL": os.getenv("ROMAN_URDU_MODEL", "narjisb99/qwen3-0.6b-roman-urdu-to-urdu"),
-    "ROMAN_URDU_REVISION": os.getenv("ROMAN_URDU_REVISION", "be263400a4fb50e16a563d91be45ecafbf6e7ccc"),
+    "ROMAN_URDU_MODEL": os.getenv("ROMAN_URDU_MODEL", "Qwen/Qwen2.5-1.5B-Instruct"),
+    "ROMAN_URDU_REVISION": os.getenv("ROMAN_URDU_REVISION", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"),
+    "ROMAN_URDU_ADAPTER": os.getenv("ROMAN_URDU_ADAPTER", "masoodd/qwen2.5-1.5b-roman-urdu-translit"),
+    "ROMAN_URDU_ADAPTER_REVISION": os.getenv("ROMAN_URDU_ADAPTER_REVISION", "72be153513abf17d08ff23ffd26cc3dcf446d730"),
     "WEB_SEARCH": env_bool("WEB_SEARCH_ENABLED", True),
     "GOOGLE_FACTCHECK_API_KEY": os.getenv("GOOGLE_FACTCHECK_API_KEY", ""),
     "FIREBASE_PROJECT_ID": os.getenv("FIREBASE_PROJECT_ID", ""),

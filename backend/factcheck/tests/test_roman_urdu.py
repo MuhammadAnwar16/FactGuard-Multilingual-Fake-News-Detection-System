@@ -32,8 +32,8 @@ class ConversionTests(SimpleTestCase):
         with patch.object(roman_urdu, "_generate", return_value=output):
             return roman_urdu.to_urdu(text)
 
-    def test_thinking_block_is_removed(self):
-        output = "<think>\n\n</think>\n\nتاج محل پاکستان میں ہے"
+    def test_extra_spaces_are_removed(self):
+        output = " تاج محل  پاکستان میں ہے\n"
         self.assertEqual(self.convert("Taj Mahal Pakistan mein hai", output), "تاج محل پاکستان میں ہے")
 
     def test_urdu_digits_match_latin_digits(self):
