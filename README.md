@@ -4,7 +4,7 @@
 
 **Check a claim against its sources, in the language it was written in.**
 
-FactGuard searches Wikipedia and the web for a claim, then shows the passages that support it next to the ones that contradict it, with a verdict you can trace back to its sources. It works with Urdu, English, Arabic, Hindi and other languages, runs on a laptop and needs no paid API.
+FactGuard searches Wikipedia and the web for a claim, then shows the passages that support it next to the ones that contradict it, with a verdict you can trace back to its sources. It works with Urdu, Roman Urdu, English, Arabic, Hindi and other languages, runs on a laptop and needs no paid API.
 
 ![A result page: the Urdu claim that the Taj Mahal is in Pakistan, marked as contradicted, with the source passages highlighted](docs/images/v2-result.png)
 
@@ -42,11 +42,12 @@ flowchart LR
     E --> F[Supported,<br/>contradicted or<br/>not verified]
 ```
 
-1. **Find names.** A named entity model picks out people, places and organisations.
-2. **Search.** The names and the claim are looked up in Wikipedia, in the claim's language and in English, and on the web. Social media is excluded. Published fact-checks are added if you supply a free Google key.
-3. **Rank.** Documents are cut into two-sentence passages. The ones closest in meaning to the claim are kept, whatever language they are in.
-4. **Compare.** A natural language inference model decides whether each passage supports the claim, contradicts it, or neither.
-5. **Weigh.** Each side is scored by its three strongest sources. When neither side clearly wins, the answer is "not verified".
+1. **Read it.** Roman Urdu ("Taj Mahal Pakistan mein hai") is converted to Urdu script, and the page shows how it was read so you can correct it.
+2. **Find names.** A named entity model picks out people, places and organisations.
+3. **Search.** The names and the claim are looked up in Wikipedia, in the claim's language and in English, and on the web. Social media is excluded. Published fact-checks are added if you supply a free Google key.
+4. **Rank.** Documents are cut into two-sentence passages. The ones closest in meaning to the claim are kept, whatever language they are in.
+5. **Compare.** A natural language inference model decides whether each passage supports the claim, contradicts it, or neither.
+6. **Weigh.** Each side is scored by its three strongest sources. When neither side clearly wins, the answer is "not verified".
 
 More detail, including how the score is calculated, is in [docs/architecture.md](docs/architecture.md).
 
@@ -58,7 +59,7 @@ The AI models are **not in this repository**. They download from Hugging Face on
 |---|---|
 | Python | 3.12 |
 | Node.js | 20.19 or newer |
-| Disk | About 5 GB: 1.8 GB of models, the rest Python and Node packages |
+| Disk | About 6 GB: 3 GB of models, the rest Python and Node packages |
 | Memory | 8 GB or more suggested. A GPU is optional |
 | Internet | Needed for setup and for every check, because evidence is searched live |
 | Accounts and API keys | None |
@@ -68,6 +69,7 @@ The AI models are **not in this repository**. They download from Hugging Face on
 | [mDeBERTa-v3-base-xnli-multilingual-nli-2mil7](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7) | Compares passages with the claim | 0.6 GB |
 | [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | Finds relevant passages | 0.5 GB |
 | [bert-base-multilingual-cased-ner-hrl](https://huggingface.co/Davlan/bert-base-multilingual-cased-ner-hrl) | Finds names | 0.7 GB |
+| [qwen3-0.6b-roman-urdu-to-urdu](https://huggingface.co/narjisb99/qwen3-0.6b-roman-urdu-to-urdu) | Converts Roman Urdu. Optional, on by default | 1.2 GB |
 | [twitter-xlm-roberta-base-sentiment-multilingual](https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual) | Tone of the claim. Optional, off by default | 1.1 GB |
 
 These are existing public models, used as published. FactGuard does not train its own.
@@ -84,7 +86,7 @@ backend/.venv/bin/pip install -r backend/requirements.txt
 npm --prefix frontend install
 cp backend/.env.example backend/.env
 
-# 2. Download the models (1.8 GB, once)
+# 2. Download the models (3 GB, once)
 backend/.venv/bin/python backend/manage.py download_models
 
 # 3. Start the API and the website
@@ -102,6 +104,7 @@ Backend settings go in `backend/.env`. Frontend settings go in `frontend/.env.lo
 | `GOOGLE_FACTCHECK_API_KEY` | Published fact-checks as evidence |
 | `FIREBASE_PROJECT_ID` and `VITE_FIREBASE_*` | Accounts. Without them everyone is a guest with a private, per-browser history |
 | `DATABASE_URL` | PostgreSQL instead of SQLite |
+| `ROMAN_URDU_ENABLED` | On by default. Set to `false` to skip its 1.2 GB model |
 | `SENTIMENT_ENABLED` | The tone of the claim, shown as context (another 1.1 GB model) |
 
 ## API
@@ -129,6 +132,7 @@ cd backend
 .venv/bin/python manage.py test                # logic and API, no models needed
 .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python manage.py evaluate claims     # whole pipeline, live sources
+.venv/bin/python manage.py evaluate roman      # the same, for Roman Urdu
 .venv/bin/python manage.py evaluate nli        # comparison model on XNLI
 
 cd ../frontend
@@ -144,7 +148,7 @@ You can also run it on GitHub without downloading anything: open the Actions tab
 - It reports what sources say. If they are wrong or silent, so is FactGuard.
 - An article that quotes a rumour to debunk it can be misread as supporting it.
 - Breaking news, sarcasm, exact figures and claims with several parts are hard for it.
-- Roman Urdu is not supported.
+- Roman Urdu conversion makes mistakes, especially with English words. A changed name can change the claim, so check how it was read.
 
 Do not use it as the only basis for medical, legal or voting decisions.
 

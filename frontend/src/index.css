@@ -29,7 +29,8 @@
     outline-offset: 2px;
   }
   /* Nastaliq stacks letters diagonally and needs far more line height than Latin text. */
-  :lang(ur) {
+  /* Not ur-Latn: Roman Urdu is written in Latin letters. */
+  :lang(ur):not(:lang(ur-Latn)) {
     font-family: var(--font-urdu);
     line-height: 2.1;
   }

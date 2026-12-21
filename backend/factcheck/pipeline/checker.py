@@ -6,7 +6,7 @@ import time
 from django.conf import settings
 
 from . import entities as ner
-from . import evidence, language, sentiment, similarity, stance
+from . import evidence, language, roman_urdu, sentiment, similarity, stance
 
 TRUE, FALSE, UNVERIFIED = "TRUE", "FALSE", "UNVERIFIED"
 
@@ -138,10 +138,20 @@ def explain(verdict, items):
     return found
 
 
+def read(text):
+    """Return (claim, language code), with Roman Urdu converted to Urdu script."""
+    claim = " ".join(text.split())
+    if not roman_urdu.is_roman_urdu(claim):
+        return claim, language.detect(claim)
+    if not settings.FACTGUARD["ROMAN_URDU"]:
+        raise roman_urdu.Unreadable("switched off")
+    return roman_urdu.to_urdu(claim), "ur"
+
+
 def check(text, compare_to=""):
     started = time.monotonic()
-    claim = " ".join(text.split())
-    lang = language.detect(claim)
+    claim, lang = read(text)
+    original = " ".join(text.split())
     found = ner.extract(claim)
     documents, failed = evidence.collect(claim, found, lang)
     if failed and not documents:
@@ -152,6 +162,7 @@ def check(text, compare_to=""):
     items.sort(key=lambda e: (order[e["stance"]], -e["strength"] * e["relevance"]))
     return {
         "claim": claim,
+        "original": original if original != claim else None,
         "language": lang,
         "verdict": verdict,
         "confidence": confidence,
@@ -159,7 +170,7 @@ def check(text, compare_to=""):
         "evidence": items,
         "entities": found,
         "sentiment": sentiment.analyse(claim) if settings.FACTGUARD["SENTIMENT"] else None,
-        "similarity": similarity.compare(claim, compare_to) if compare_to.strip() else None,
+        "similarity": similarity.compare(claim, read(compare_to)[0]) if compare_to.strip() else None,
         "documents_searched": len(documents),
         "failed_sources": failed,
         "seconds": round(time.monotonic() - started, 1),

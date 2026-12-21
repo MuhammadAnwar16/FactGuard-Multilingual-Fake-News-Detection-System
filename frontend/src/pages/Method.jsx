@@ -6,6 +6,7 @@ const [report = {}] = Object.values(
 );
 
 const STEPS = [
+  ["Read it", "Roman Urdu is converted to Urdu script. Other languages are used as they are."],
   ["Find the names", "A multilingual BERT model picks out people, places and organisations in the claim."],
   [
     "Search",
@@ -28,7 +29,7 @@ const STEPS = [
 const cell = "border-b border-rule px-3 py-2 text-start";
 
 export default function Method() {
-  const { claims, nli } = report;
+  const { claims, nli, roman } = report;
   return (
     <div className="max-w-3xl space-y-12">
       <div>
@@ -91,6 +92,14 @@ export default function Method() {
         </p>
       </section>}
 
+      {roman && <section>
+        <h2 className="text-2xl">Roman Urdu</h2>
+        <p className="mt-3">
+          On {roman.n} separate Roman Urdu claims, the right answer came back for <strong>{percent(roman.accuracy)}</strong>.
+          Measured {roman.date}.
+        </p>
+      </section>}
+
       {claims && nli && <section>
         <h2 className="text-2xl">Results by language</h2>
         <p className="mt-3">
@@ -125,7 +134,7 @@ export default function Method() {
           <li>It judges what sources say, not what is true. If the sources are wrong or missing, so is the answer.</li>
           <li>An article that quotes a rumour in order to debunk it can be misread as supporting the rumour.</li>
           <li>Sarcasm, exact figures and claims with several parts are difficult. Check one statement at a time.</li>
-          <li>Roman Urdu is not supported. Use Urdu script.</li>
+          <li>Roman Urdu is converted to Urdu script first, and that can change a word. Check how it was read.</li>
         </ul>
       </section>
     </div>

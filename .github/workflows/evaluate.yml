@@ -10,6 +10,11 @@ on:
         type: choice
         options: [test, dev]
         default: test
+      suite:
+        description: What to measure
+        type: choice
+        options: [all, claims, roman, nli]
+        default: all
 
 permissions:
   contents: read
@@ -19,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [claims, nli]
+        suite: ${{ fromJSON(inputs.suite == 'all' && '["claims","roman","nli"]' || format('["{0}"]', inputs.suite)) }}
     runs-on: ubuntu-latest
     # Wikipedia limits how fast it can be searched, so the claims take a while.
     timeout-minutes: 300

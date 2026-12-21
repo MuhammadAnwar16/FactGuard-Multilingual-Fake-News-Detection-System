@@ -72,6 +72,10 @@ FACTGUARD = {
     "SENTIMENT": env_bool("SENTIMENT_ENABLED", False),
     "EMBEDDING_MODEL": os.getenv("EMBEDDING_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"),
     "NLI_MODEL": os.getenv("NLI_MODEL", "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"),
+    # Converts Roman Urdu to Urdu script. Pinned to a revision because it is a small third-party model.
+    "ROMAN_URDU": env_bool("ROMAN_URDU_ENABLED", True),
+    "ROMAN_URDU_MODEL": os.getenv("ROMAN_URDU_MODEL", "narjisb99/qwen3-0.6b-roman-urdu-to-urdu"),
+    "ROMAN_URDU_REVISION": os.getenv("ROMAN_URDU_REVISION", "be263400a4fb50e16a563d91be45ecafbf6e7ccc"),
     "WEB_SEARCH": env_bool("WEB_SEARCH_ENABLED", True),
     "GOOGLE_FACTCHECK_API_KEY": os.getenv("GOOGLE_FACTCHECK_API_KEY", ""),
     "FIREBASE_PROJECT_ID": os.getenv("FIREBASE_PROJECT_ID", ""),

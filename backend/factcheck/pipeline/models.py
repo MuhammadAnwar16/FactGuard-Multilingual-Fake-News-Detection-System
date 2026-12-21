@@ -62,3 +62,15 @@ def nli():
     model = AutoModelForSequenceClassification.from_pretrained(name).to(device).eval()
     labels = {label.lower(): int(i) for i, label in model.config.id2label.items()}
     return tokenizer, model, device, labels
+
+
+@_once
+def roman_urdu():
+    """Return (tokenizer, model, device)."""
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    name, revision = settings.FACTGUARD["ROMAN_URDU_MODEL"], settings.FACTGUARD["ROMAN_URDU_REVISION"]
+    device = _device()
+    tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
+    model = AutoModelForCausalLM.from_pretrained(name, revision=revision, torch_dtype="auto").to(device).eval()
+    return tokenizer, model, device
