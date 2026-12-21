@@ -9,6 +9,7 @@ A rewrite. The previous version moved to [`legacy/`](legacy).
 - Supporting and contradicting passages side by side, with links
 - Guest use without an account, with private history
 - Labelled claims in six languages and a command that measures accuracy
+- Measured accuracy: 72% on 54 test claims, with every answer published
 - Automated tests and continuous integration
 
 ### Changed

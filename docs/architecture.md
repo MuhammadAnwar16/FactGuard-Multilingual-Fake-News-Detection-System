@@ -40,7 +40,7 @@ Everything is in [`backend/factcheck/pipeline/`](../backend/factcheck/pipeline).
 5. The score is the winning side's share of the total weight, reduced when the winning side has a weight below 0.6.
 6. A score of 0.6 or more gives `TRUE` or `FALSE`. Anything lower is `UNVERIFIED`.
 
-The score measures how one-sided the evidence is. It is not a probability that the verdict is right, so the website shows it in words. The thresholds are starting values that have not been tuned yet.
+The score measures how one-sided the evidence is. It is not a probability that the verdict is right, so the website shows it in words. The thresholds were compared with other values on the 21 `dev` claims only.
 
 ## Design choices
 
