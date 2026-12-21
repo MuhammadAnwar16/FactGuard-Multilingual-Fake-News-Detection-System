@@ -6,6 +6,10 @@ from factcheck.pipeline import checker, entities, evidence, language
 from factcheck.pipeline.evidence import Document
 
 
+def _down():
+    raise evidence.requests.ConnectionError
+
+
 def item(stance, url="https://a.org", strength=0.95, relevance=0.8):
     return {"stance": stance, "url": url, "strength": strength, "relevance": relevance}
 
@@ -113,6 +117,16 @@ class EvidenceTests(SimpleTestCase):
         doc = Document("t", "javascript:alert(1)", "text", "web")
         with patch.object(evidence, "wikipedia", return_value=[]), patch.object(evidence, "web", return_value=[doc]):
             self.assertEqual(evidence.collect("claim", [], "en"), ([], []))
+
+    def test_partial_wikipedia_answer_is_kept_and_reported(self):
+        page = Document("t", "https://a.org", "text", "encyclopedia")
+        with (
+            patch.object(evidence, "_wiki_search", return_value=[("Good", None), ("Bad", None)]),
+            patch.object(evidence, "_wiki_page", side_effect=lambda _, title: [page] if title == "Good" else _down()),
+            patch.object(evidence, "web", return_value=[]),
+            self.assertLogs("factcheck", "WARNING"),
+        ):
+            self.assertEqual(evidence.collect("claim", [], "en"), ([page], ["Wikipedia"]))
 
     def test_rate_limited_request_is_retried(self):
         busy = Mock(status_code=429, headers={"Retry-After": "3"})

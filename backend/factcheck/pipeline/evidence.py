@@ -20,12 +20,21 @@ logger = logging.getLogger(__name__)
 
 TIMEOUT = 15
 MAX_RETRY_WAIT = 8
+MAX_WIKIPEDIA_PAGES = 8
 MAX_DOCUMENT_CHARS = 30_000
 # User-generated pages repeat claims without checking them, so they are never used as evidence.
 EXCLUDED = (
     "facebook.com", "instagram.com", "tiktok.com", "x.com", "twitter.com", "reddit.com", "quora.com",
     "pinterest.com", "youtube.com", "brainly.com", "brainly.in", "answers.com", "chegg.com", "scribd.com",
 )  # fmt: skip
+
+
+class Incomplete(Exception):
+    """A source answered only some of the requests. Carries the documents that did arrive."""
+
+    def __init__(self, documents):
+        super().__init__("source answered only partly")
+        self.documents = documents
 
 
 @dataclass(frozen=True)
@@ -93,9 +102,8 @@ def keywords(claim, limit=8):
 
 def wikipedia(claim, entities, lang):
     names = [e["text"] for e in entities[:3]]
-    queries = [" OR ".join(keywords(claim)), *names[:2]]
-    if len(names) > 1:
-        queries.append(" ".join(names))
+    # The whole sentence finds the most specific pages. Names add the pages about its subject.
+    queries = [claim.rstrip(" .!?؟۔।"), *names[:2]]
     pages, errors = {}, []
 
     def attempt(function, *args):
@@ -106,31 +114,32 @@ def wikipedia(claim, entities, lang):
             return []
 
     with ThreadPoolExecutor(2) as pool:
-        found = list(pool.map(lambda q: attempt(_wiki_search, lang, q, 2), dict.fromkeys(queries)))
+        found = list(pool.map(lambda q: attempt(_wiki_search, lang, q, 3), dict.fromkeys(queries)))
+        if not found[0]:  # every word had to match; try any of the main ones
+            found[0] = attempt(_wiki_search, lang, " OR ".join(keywords(claim)), 3)
         # Interleave, so the best hit of every query comes before any second hit.
-        for rank in range(2):
+        for rank in range(3):
             for hits in found:
                 if rank < len(hits):
                     title, english = hits[rank]
                     pages[(lang, title)] = None
                     if lang != "en" and english:
                         pages[("en", english)] = None
-        docs = [d for batch in pool.map(lambda key: attempt(_wiki_page, *key), list(pages)[:6]) for d in batch]
-    if errors and not docs:
-        raise errors[0]
+        docs = [
+            d
+            for batch in pool.map(lambda key: attempt(_wiki_page, *key), list(pages)[:MAX_WIKIPEDIA_PAGES])
+            for d in batch
+        ]
+    if errors:
+        raise Incomplete(docs)
     return docs
 
 
 def web(claim):
     from ddgs import DDGS
-    from ddgs.exceptions import DDGSException
 
-    try:
-        results = DDGS(timeout=TIMEOUT).text(claim, max_results=10)
-    except DDGSException as error:
-        if "no results" in str(error).lower():
-            return []
-        raise
+    # An empty answer raises too. It nearly always means that the engines refused the request.
+    results = DDGS(timeout=TIMEOUT).text(claim, max_results=10)
     docs = [Document(r["title"], r["href"], r["body"], "web") for r in results if r.get("body")]
     return [d for d in docs if not is_excluded(d.source) and "wikipedia.org" not in d.source]
 
@@ -153,7 +162,7 @@ def fact_checks(claim, lang):
 
 
 def collect(claim, entities, lang):
-    """Return (documents, names of the sources that could not be reached)."""
+    """Return (documents, names of the sources that failed or answered only partly)."""
     jobs = [("Wikipedia", wikipedia, claim, entities, lang)]
     if settings.FACTGUARD["WEB_SEARCH"]:
         jobs.append(("Web search", web, claim))
@@ -169,6 +178,6 @@ def collect(claim, entities, lang):
                 # The message can contain the request URL, and with it the API key: log only the type.
                 logger.warning("%s failed: %s", name, type(error).__name__)
                 failed.append(name)
-                continue
+                found = getattr(error, "documents", [])
             documents.update({d.url: d for d in found if d.url.startswith(("http://", "https://"))})
     return list(documents.values()), failed

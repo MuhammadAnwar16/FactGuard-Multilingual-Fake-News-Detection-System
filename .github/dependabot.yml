@@ -1,14 +1,16 @@
+# Routine version updates are off: the AI libraries only work in matching versions.
+# Dependabot can still open pull requests for security fixes.
 version: 2
 updates:
   - package-ecosystem: pip
     directory: /backend
     schedule: { interval: monthly }
+    open-pull-requests-limit: 0
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: monthly }
-    groups:
-      npm:
-        patterns: ["*"]
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    open-pull-requests-limit: 0

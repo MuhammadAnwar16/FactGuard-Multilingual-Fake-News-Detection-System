@@ -110,9 +110,11 @@ class Command(BaseCommand):
             return claim, *evidence.collect(claim, found[claim], language.detect(claim))
 
         incomplete = []
-        with ThreadPoolExecutor(2) as pool:
+        evidence.MAX_RETRY_WAIT = 90
+        with ThreadPoolExecutor(1) as pool:
             for claim, docs, failed in pool.map(search, todo):
-                if failed:
+                # Search engines often refuse shared servers. That is reported, not retried.
+                if set(failed) - {"Web search"}:
                     incomplete.append(claim)
                 else:
                     known[claim] = [asdict(d) for d in docs]

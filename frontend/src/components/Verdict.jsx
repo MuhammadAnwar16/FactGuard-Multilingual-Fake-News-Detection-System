@@ -19,7 +19,7 @@ export default function Verdict({ check }) {
           <p className="mt-2">{result.explanation}</p>
           {result.failed_sources.length > 0 && (
             <p className="mt-2 font-medium text-unverified">
-              {result.failed_sources.join(" and ")} could not be reached, so this check used fewer sources than usual.
+              {result.failed_sources.join(" and ")} did not fully answer, so this check used fewer sources than usual.
             </p>
           )}
           <p className="mt-2 text-sm text-soft">
