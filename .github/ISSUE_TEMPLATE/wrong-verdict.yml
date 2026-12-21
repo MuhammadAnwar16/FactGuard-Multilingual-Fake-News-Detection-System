@@ -1,0 +1,23 @@
+name: Wrong verdict
+description: FactGuard gave the wrong answer for a claim
+labels: [accuracy]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim, exactly as you entered it
+    validations:
+      required: true
+  - type: dropdown
+    id: got
+    attributes:
+      label: What FactGuard answered
+      options: [Supported, Contradicted, Not verified]
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: The right answer, with a link to a reliable source
+    validations:
+      required: true

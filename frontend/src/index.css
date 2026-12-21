@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #eef2f0;
+  --color-sheet: #fbfcfb;
+  --color-ink: #14211c;
+  --color-soft: #4a5a53;
+  --color-rule: #c5cfca;
+  --color-marker: #ffe66b;
+  --color-supports: #0b6343;
+  --color-contradicts: #a8261c;
+  --color-unverified: #7a4f00;
+
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", "IBM Plex Sans Devanagari", system-ui, sans-serif;
+  --font-head: "IBM Plex Sans Condensed", "IBM Plex Sans Arabic", "IBM Plex Sans Devanagari", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "IBM Plex Sans Arabic", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink;
+  }
+  h1, h2, h3 {
+    @apply font-head font-semibold;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  /* Nastaliq stacks letters diagonally and needs far more line height than Latin text. */
+  :lang(ur) {
+    font-family: var(--font-urdu);
+    line-height: 2.1;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility field {
+  @apply w-full border border-soft bg-sheet px-3 py-2 text-ink placeholder:text-soft;
+}
+@utility action {
+  @apply inline-flex items-center justify-center gap-2 bg-ink px-5 py-2.5 font-medium text-sheet hover:bg-supports disabled:opacity-60;
+}
+@utility textlink {
+  @apply underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
