@@ -68,6 +68,42 @@ class RatingTests(SimpleTestCase):
                 self.assertEqual(len(checker.judge("claim", [review])), expected)
 
 
+def reading(entailment=0.0, contradiction=0.0):
+    return {
+        "entailment": entailment,
+        "contradiction": contradiction,
+        "neutral": 1 - entailment - contradiction,
+    }
+
+
+class DoubleCheckTests(SimpleTestCase):
+    def judge(self, first, second, double_check=True):
+        """Stance of one passage, and how many passages the second reader saw."""
+        document = Document("t", "https://a.org", "Mumbai is the capital of Maharashtra.", "web")
+        with (
+            override_settings(FACTGUARD={"DOUBLE_CHECK": double_check}),
+            patch.object(checker, "select_passages", return_value=[(0.8, document, document.text)]),
+            patch.object(checker.stance, "classify", return_value=[first]),
+            patch.object(checker.stance, "second_opinion", side_effect=lambda _, p: [second] * len(p)) as reader,
+        ):
+            (item,) = checker.judge("Mumbai is the capital of India.", [document])
+        return item["stance"], sum(len(call.args[1]) for call in reader.call_args_list)
+
+    def test_support_needs_both_readers(self):
+        self.assertEqual(self.judge(reading(0.95), reading(0.9)), ("supports", 1))
+        self.assertEqual(self.judge(reading(0.95), reading(0.1)), ("neutral", 1))
+
+    def test_contradiction_is_the_average(self):
+        self.assertEqual(self.judge(reading(0, 0.5), reading(0, 0.95)), ("contradicts", 1))
+        self.assertEqual(self.judge(reading(0, 0.95), reading(0, 0.1)), ("neutral", 1))
+
+    def test_second_reader_is_skipped_when_it_cannot_matter(self):
+        self.assertEqual(self.judge(reading(0.3, 0.3), reading(0, 1)), ("neutral", 0))
+
+    def test_one_reader_only(self):
+        self.assertEqual(self.judge(reading(0.65), reading(0), double_check=False), ("supports", 0))
+
+
 class LanguageTests(SimpleTestCase):
     def test_detect(self):
         cases = {

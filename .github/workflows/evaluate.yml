@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       split:
-        description: Use dev while tuning, test for the final figure
+        description: Use dev while tuning, and the others only for a final figure
         type: choice
-        options: [test, dev]
-        default: test
+        options: [holdout, test, dev]
+        default: holdout
       suite:
         description: What to measure
         type: choice

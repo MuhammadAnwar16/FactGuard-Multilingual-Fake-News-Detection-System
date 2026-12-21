@@ -9,8 +9,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         loaders = [("NER_MODEL", models.ner), ("EMBEDDING_MODEL", models.embedder), ("NLI_MODEL", models.nli)]
-        if settings.FACTGUARD["ROMAN_URDU"]:
-            loaders.append(("ROMAN_URDU_MODEL", models.roman_urdu))
+        if settings.FACTGUARD["ROMAN_URDU"] or settings.FACTGUARD["DOUBLE_CHECK"]:
+            loaders.append(("LANGUAGE_MODEL", models.language_model))
         if settings.FACTGUARD["SENTIMENT"]:
             loaders.append(("SENTIMENT_MODEL", models.sentiment))
         for name, load in loaders:

@@ -58,7 +58,7 @@ def _generate(text):
     import torch
 
     with models.inference_lock, torch.inference_mode():
-        tokenizer, model, device = models.roman_urdu()
+        tokenizer, model, device = models.language_model()
         messages = [{"role": "user", "content": INSTRUCTION + text}]
         prompt = tokenizer.apply_chat_template(
             messages, add_generation_prompt=True, return_dict=True, return_tensors="pt"

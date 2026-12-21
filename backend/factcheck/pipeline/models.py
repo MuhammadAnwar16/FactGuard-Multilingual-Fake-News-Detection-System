@@ -1,6 +1,7 @@
 """Lazy, shared model loading. Nothing is downloaded or loaded until it is first needed."""
 
 import threading
+from contextlib import nullcontext
 from functools import lru_cache
 
 from django.conf import settings
@@ -65,17 +66,24 @@ def nli():
 
 
 @_once
-def roman_urdu():
-    """Return (tokenizer, model, device): a general model with a small Roman Urdu adapter on top."""
-    from peft import PeftModel
+def language_model():
+    """Return (tokenizer, model, device). The Roman Urdu adapter is on top if that feature is enabled."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     config = settings.FACTGUARD
-    name, revision = config["ROMAN_URDU_MODEL"], config["ROMAN_URDU_REVISION"]
+    name, revision = config["LANGUAGE_MODEL"], config["LANGUAGE_MODEL_REVISION"]
     device = _device()
     tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
     model = AutoModelForCausalLM.from_pretrained(name, revision=revision, torch_dtype="auto")
-    model = PeftModel.from_pretrained(
-        model, config["ROMAN_URDU_ADAPTER"], revision=config["ROMAN_URDU_ADAPTER_REVISION"]
-    )
+    if config["ROMAN_URDU"]:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(
+            model, config["ROMAN_URDU_ADAPTER"], revision=config["ROMAN_URDU_ADAPTER_REVISION"]
+        )
     return tokenizer, model.to(device).eval(), device
+
+
+def without_adapter(model):
+    """Context manager: the language model as published, without the Roman Urdu adapter."""
+    return model.disable_adapter() if hasattr(model, "disable_adapter") else nullcontext()

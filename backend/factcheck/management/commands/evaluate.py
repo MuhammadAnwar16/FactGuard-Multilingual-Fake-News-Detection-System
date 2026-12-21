@@ -52,34 +52,53 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("suite", choices=["claims", "roman", "nli"])
-        parser.add_argument("--split", default="test", choices=["dev", "test"])
+        parser.add_argument("--split", default="test", choices=["dev", "test", "holdout"])
         parser.add_argument("--limit", type=int, default=300, help="XNLI examples per language")
+        parser.add_argument("--part", help="measure one part only, such as 1/4, to share the work between machines")
+        parser.add_argument("--merge", nargs="+", metavar="FILE", help="write the report from the parts' judged files")
         parser.add_argument("--no-write", action="store_true", help="print only; keep the report as it is")
 
     def handle(self, *args, **options):
-        result = (
-            self.nli(options["limit"]) if options["suite"] == "nli" else self.claims(options["suite"], options["split"])
-        )
-        if options["no_write"] or options["split"] == "dev":
+        if options["suite"] == "nli":
+            result = self.nli(options["limit"])
+        elif options["merge"]:
+            judged = {j["claim"]: j for path in options["merge"] for j in json.loads(Path(path).read_text())}
+            result = self.report([judged[r["claim"]] for r in self.rows(options["suite"], options["split"])])
+        else:
+            result = self.claims(options["suite"], options["split"], options["part"])
+        if options["part"] or options["no_write"] or options["split"] == "dev":
             return
         report = json.loads(REPORT.read_text()) if REPORT.exists() else {}
         report[options["suite"]] = {"date": datetime.now(UTC).date().isoformat(), **result}
         REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
         self.stdout.write(self.style.SUCCESS(f"Wrote {REPORT}"))
 
-    def claims(self, suite, split):
+    @staticmethod
+    def rows(suite, split):
         with open(DATA / FILES[suite], encoding="utf-8") as f:
-            rows = [r for r in csv.DictReader(f) if r["split"] == split]
+            return [r for r in csv.DictReader(f) if r["split"] == split]
+
+    def claims(self, suite, split, part=None):
+        rows, name = self.rows(suite, split), f"{suite}-{split}"
+        if part:
+            number, parts = map(int, part.split("/"))
+            rows, name = rows[number - 1 :: parts], f"{name}-{number}of{parts}"
         read = [self.read(r["claim"]) for r in rows]
-        documents = self.gather(read, suite, split)
-        no_web = 0
-        details, judged = [], []
+        documents = self.gather(read, name)
+        judged = []
         for row, (claim, _), docs in zip(rows, read, documents, strict=True):
-            no_web += not any(d.kind == "web" for d in docs)
             items = checker.judge(claim, docs) if claim else []
             verdict, confidence = checker.decide(items)
-            details.append({**row, "predicted": verdict, "confidence": confidence})
-            judged.append({**row, "read_as": claim, "predicted": verdict, "confidence": confidence, "evidence": items})
+            judged.append(
+                {
+                    **row,
+                    "read_as": claim,
+                    "predicted": verdict,
+                    "confidence": confidence,
+                    "web_results": any(d.kind == "web" for d in docs),
+                    "evidence": items,
+                }
+            )
             mark = "ok  " if verdict == row["label"] else "MISS"
             counts = Counter(e["stance"] for e in items)
             self.stdout.write(
@@ -88,12 +107,16 @@ class Command(BaseCommand):
                 + (f"  [read as: {claim}]" if claim != row["claim"] else "")
             )
         # The evidence behind each verdict, for working out why a claim was missed.
-        (CACHE / f"judged-{suite}-{split}.json").write_text(json.dumps(judged, ensure_ascii=False, indent=1))
+        readers = "" if settings.FACTGUARD["DOUBLE_CHECK"] else "-one-reader"
+        (CACHE / f"judged-{name}{readers}.json").write_text(json.dumps(judged, ensure_ascii=False, indent=1))
+        return self.report(judged)
+
+    def report(self, details):
         pairs = [(d["label"], d["predicted"]) for d in details]
         result = {
             **summarise(pairs),
             "macro_f1": macro_f1(pairs, LABELS),
-            "claims_without_web_results": no_web,
+            "claims_without_web_results": sum(not d["web_results"] for d in details),
             "by_language": {
                 lang: summarise([(d["label"], d["predicted"]) for d in details if d["language"] == lang])
                 for lang in dict.fromkeys(d["language"] for d in details)
@@ -112,10 +135,10 @@ class Command(BaseCommand):
         except roman_urdu.Unreadable:
             return None, None
 
-    def gather(self, read, suite, split):
+    def gather(self, read, name):
         """Search for every claim. Answers are kept on disk, so an interrupted run can be resumed."""
         CACHE.mkdir(exist_ok=True)
-        path = CACHE / f"documents-{suite}-{split}.json"
+        path = CACHE / f"documents-{name}.json"
         known = json.loads(path.read_text()) if path.exists() else {}
         languages = {claim: lang for claim, lang in read if claim}
         todo = [claim for claim in languages if claim not in known]

@@ -14,7 +14,8 @@ MAX_PASSAGES = 14
 MAX_PASSAGES_PER_DOCUMENT = 3
 # Compared with other values on the "dev" split of data/claims.csv. Never tune them on "test".
 MIN_RELEVANCE = 0.45
-MIN_STANCE = 0.6
+MIN_STANCE = 0.7
+MIN_STANCE_ONE_READER = 0.6  # when the second reader is switched off
 MIN_CONFIDENCE = 0.6
 
 _SENTENCE_END = re.compile(r"(?<=[.!?؟۔।])\s+|\n+")
@@ -74,11 +75,16 @@ def judge(claim, documents):
         [(f"{d.title}. {p}", claim) for _, d, p in passages] + [(d.text, claim) for d in reviews]
     )
     items = []
-    for (relevance, document, passage), p in zip(passages, probabilities, strict=False):
+    first = probabilities[: len(passages)]
+    minimum = MIN_STANCE_ONE_READER
+    if settings.FACTGUARD["DOUBLE_CHECK"]:
+        minimum = MIN_STANCE
+        first = double_check(claim, passages, first)
+    for (relevance, document, passage), p in zip(passages, first, strict=True):
         label, strength = "neutral", p["neutral"]
-        if p["entailment"] >= MIN_STANCE:
+        if p["entailment"] >= minimum:
             label, strength = "supports", p["entailment"]
-        elif p["contradiction"] >= MIN_STANCE:
+        elif p["contradiction"] >= minimum:
             label, strength = "contradicts", p["contradiction"]
         items.append(_item(document, passage, label, strength, relevance))
     for document, p in zip(reviews, probabilities[len(passages) :], strict=True):
@@ -88,6 +94,25 @@ def judge(claim, documents):
             text = f"Claim reviewed: {document.text} Rating: {document.rating}"
             items.append(_item(document, text, direction, p["entailment"], 1.0))
     return items
+
+
+def double_check(claim, passages, first):
+    """Combine the first reader's probabilities with a second opinion.
+
+    Support needs both readers, because wrongly confirming a false claim is the worst mistake.
+    Contradiction is their average. The second reader is slow, so it only sees the passages where
+    it could make a difference.
+    """
+    open_cases = [
+        i for i, p in enumerate(first) if p["entailment"] >= MIN_STANCE or p["contradiction"] >= 2 * MIN_STANCE - 1
+    ]
+    second = stance.second_opinion(claim, [(passages[i][1].title, passages[i][2]) for i in open_cases])
+    combined = [{"entailment": 0.0, "contradiction": 0.0, "neutral": p["neutral"]} for p in first]
+    for i, other in zip(open_cases, second, strict=True):
+        support = min(first[i]["entailment"], other["entailment"])
+        against = (first[i]["contradiction"] + other["contradiction"]) / 2
+        combined[i] = {"entailment": support, "contradiction": against, "neutral": 1 - max(support, against)}
+    return combined
 
 
 def _item(document, passage, label, strength, relevance):
