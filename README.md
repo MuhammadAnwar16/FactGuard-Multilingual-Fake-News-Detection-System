@@ -158,6 +158,8 @@ npm test && npm run lint
 | Spanish | 5 of 6 | 80% |
 | French | 4 of 6 | 80% |
 
+**Roman Urdu was tested separately: 12 of 16 claims right.** All four misses were false claims reported as supported. Four of the 16 conversions changed a name or key word, such as "physics" or "Malala", so check how your text was read.
+
 This is a small test of mostly well-known facts and rumours, so the figures are rough, especially for a single language. Web search returned nothing for 20 of the 54 claims, which then relied on Wikipedia alone. Results also change as sources change.
 
 [`claims.csv`](backend/factcheck/data/claims.csv) holds 75 labelled claims: 21 `dev` rows, used for tuning, and these 54 `test` rows, run once after the settings were fixed. Every answer is in [`evaluation.json`](backend/factcheck/data/evaluation.json), and the Method page on the website shows the same results.
