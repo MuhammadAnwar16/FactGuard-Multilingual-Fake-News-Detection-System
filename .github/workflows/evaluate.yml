@@ -1,5 +1,5 @@
 # Measures accuracy on GitHub's machines, so nobody has to download the models to do it.
-# Start it from the Actions tab, then commit the evaluation.json it produces.
+# Start it from the Actions tab, then commit the results.
 name: Evaluate
 
 on:
@@ -16,14 +16,20 @@ permissions:
 
 jobs:
   evaluate:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [claims, nli]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Wikipedia limits how fast it can be searched, so the claims take a while.
+    timeout-minutes: 300
     defaults:
       run:
         working-directory: backend
     env:
       DJANGO_DEBUG: "true"
       SPLIT: ${{ inputs.split }}
+      SUITE: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,15 +37,12 @@ jobs:
           python-version: "3.12"
       - run: pip install "$(grep '^torch' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-dev.txt
-      - run: python manage.py download_models
       # Searches are saved as they succeed, so each retry only repeats the ones a source refused.
-      - run: for i in 1 2 3 4 5; do python manage.py evaluate claims --split "$SPLIT" && exit 0; sleep 60; done; exit 1
-      - run: python manage.py evaluate nli
-        if: inputs.split == 'test'
+      - run: for i in 1 2 3 4 5; do python manage.py evaluate "$SUITE" --split "$SPLIT" && exit 0; sleep 60; done; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: evaluation
+          name: evaluation-${{ matrix.suite }}
           path: |
             backend/factcheck/data/evaluation.json
             backend/factcheck/data/cache/

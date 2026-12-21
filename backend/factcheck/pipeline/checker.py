@@ -12,7 +12,7 @@ TRUE, FALSE, UNVERIFIED = "TRUE", "FALSE", "UNVERIFIED"
 
 MAX_PASSAGES = 14
 MAX_PASSAGES_PER_DOCUMENT = 3
-# Starting values, not tuned yet. Tune them on the "dev" split of data/claims.csv only: evaluate.py.
+# Compared with other values on the "dev" split of data/claims.csv. Never tune them on "test".
 MIN_RELEVANCE = 0.45
 MIN_STANCE = 0.6
 MIN_CONFIDENCE = 0.6
