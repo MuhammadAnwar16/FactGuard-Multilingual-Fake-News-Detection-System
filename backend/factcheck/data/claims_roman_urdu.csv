@@ -1,0 +1,25 @@
+split,language,label,claim
+dev,ur-Latn,TRUE,Islamabad Pakistan ka darulhukumat hai
+dev,ur-Latn,FALSE,Taj Mahal Pakistan mein hai
+dev,ur-Latn,TRUE,Allama Iqbal Sialkot mein paida hue thay
+dev,ur-Latn,FALSE,Pakistan 1950 mein azad hua tha
+dev,ur-Latn,TRUE,K2 dunya ka doosra buland tareen pahar hai
+dev,ur-Latn,FALSE,Lahore Bharat ka sheher hai
+dev,ur-Latn,TRUE,chand zameen ke gird ghoomta hai
+dev,ur-Latn,UNVERIFIED,mere parosi ne kal nayi cycle khareedi hai
+test,ur-Latn,TRUE,Karachi Pakistan ka sab se bara shehar hai
+test,ur-Latn,FALSE,Quaid e Azam Muhammad Ali Jinnah Dehli mein paida huay thay
+test,ur-Latn,TRUE,Pakistan ne 1992 ka cricket world cup jeeta tha
+test,ur-Latn,FALSE,Shahid Afridi hockey ka khilari hai
+test,ur-Latn,TRUE,Benazir Bhutto Pakistan ki wazir e azam thi
+test,ur-Latn,FALSE,suraj zameen ke gird ghoomta hai
+test,ur-Latn,TRUE,Malala Yousafzai ko Nobel inaam mila hai
+test,ur-Latn,FALSE,Mount Everest Pakistan mein waqia hai
+test,ur-Latn,TRUE,Badshahi Masjid Lahore mein hai
+test,ur-Latn,FALSE,Quetta Punjab ka darulhukumat hai
+test,ur-Latn,TRUE,Pakistan ka qaumi khel hockey hai
+test,ur-Latn,FALSE,Pakistan ki qaumi zaban Punjabi hai
+test,ur-Latn,TRUE,Dr Abdul Salam ne physics ka Nobel inaam jeeta tha
+test,ur-Latn,FALSE,Minar e Pakistan Karachi mein waqia hai
+test,ur-Latn,UNVERIFIED,hamare ustad ko chai coffee se zyada pasand hai
+test,ur-Latn,UNVERIFIED,meri gali ki bakery ne aaj subah 40 double roti bechi hain

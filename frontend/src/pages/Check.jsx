@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import ClaimForm from "../components/ClaimForm";
 import Details from "../components/Details";
@@ -10,6 +10,7 @@ import { useAuth } from "../lib/auth";
 
 export default function Check() {
   const { id } = useParams();
+  const { state } = useLocation();
   const { ready } = useAuth();
   const navigate = useNavigate();
   const [check, setCheck] = useState(null);
@@ -79,10 +80,10 @@ export default function Check() {
       <div>
         <h1 className="text-4xl leading-tight sm:text-5xl">Check a claim against its sources</h1>
         <p className="mt-4 mb-8 max-w-2xl text-lg text-soft">
-          Write it in Urdu, English, Arabic, Hindi or another language. You get the passages that support it and the
+          Write it in Urdu, Roman Urdu, English, Arabic, Hindi or another language. You get the passages that support it and the
           ones that contradict it, each with a link.
         </p>
-        <ClaimForm onSubmit={submit} busy={busy || !ready} />
+        <ClaimForm onSubmit={submit} busy={busy || !ready} initialText={state?.text} />
         <div role="status" className="mt-6">
           {busy && "Searching Wikipedia and the web, then comparing each passage with the claim. The first check after the server starts takes longer, because the models have to load."}
         </div>

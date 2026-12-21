@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import { languageName, VERDICTS } from "../lib/labels";
 
 export default function Verdict({ check }) {
@@ -13,9 +15,19 @@ export default function Verdict({ check }) {
           {check.verdict !== "UNVERIFIED" && <p className="text-sm">{check.confidence >= 0.85 ? "Clear" : "Moderate"} evidence</p>}
         </div>
         <div className="px-5 py-5">
+          {result.original && <p className="text-lg font-medium">{result.original}</p>}
           <p lang={check.language} dir="auto" className="text-lg font-medium">
             {check.claim}
           </p>
+          {result.original && (
+            <p className="mt-1">
+              Your Roman Urdu was read as the Urdu above. If that is not what you meant,{" "}
+              <Link to="/" state={{ text: check.claim }} className="textlink">
+                correct it and check again
+              </Link>
+              .
+            </p>
+          )}
           <p className="mt-2">{result.explanation}</p>
           {result.failed_sources.length > 0 && (
             <p className="mt-2 font-medium text-unverified">

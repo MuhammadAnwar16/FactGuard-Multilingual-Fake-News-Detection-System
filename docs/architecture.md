@@ -22,6 +22,7 @@ Everything is in [`backend/factcheck/pipeline/`](../backend/factcheck/pipeline).
 
 | File | Job |
 |---|---|
+| `roman_urdu.py` | Recognises Roman Urdu and converts it to Urdu script |
 | `language.py` | Detects the claim's language |
 | `entities.py` | Finds people, places and organisations |
 | `evidence.py` | Searches the sources |
@@ -44,6 +45,7 @@ The score measures how one-sided the evidence is. It is not a probability that t
 
 ## Design choices
 
+- **Roman Urdu is never converted silently.** The result shows the converted text with a link to correct it. The check is refused if a number changed, words were lost, or the output is not Urdu script.
 - **A failed source is never hidden.** The result names it. If no source answers, the API returns an error, because "not verified" would be misleading.
 - **Social media is not evidence.** It repeats claims without checking them.
 - **Web pages are not fetched.** Only the search engine's extract is used, so a result cannot make the server open arbitrary addresses.

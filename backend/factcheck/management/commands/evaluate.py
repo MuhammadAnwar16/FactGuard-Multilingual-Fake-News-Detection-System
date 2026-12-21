@@ -1,6 +1,7 @@
 """Measure FactGuard and write the numbers the website displays.
 
 claims: the whole pipeline on data/claims.csv, against live sources
+roman:  the same, on data/claims_roman_urdu.csv
 nli:    the stance model alone on the XNLI test set
 """
 
@@ -16,12 +17,13 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
-from factcheck.pipeline import checker, evidence, language, stance
+from factcheck.pipeline import checker, evidence, roman_urdu, stance
 from factcheck.pipeline import entities as ner
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 REPORT = DATA / "evaluation.json"
 CACHE = DATA / "cache"
+FILES = {"claims": "claims.csv", "roman": "claims_roman_urdu.csv"}
 NLI_LANGUAGES = ("en", "ur", "ar", "hi", "es", "fr")
 NLI_LABELS = ("entailment", "neutral", "contradiction")
 LABELS = (checker.TRUE, checker.FALSE, checker.UNVERIFIED)
@@ -49,13 +51,15 @@ class Command(BaseCommand):
     help = __doc__
 
     def add_arguments(self, parser):
-        parser.add_argument("suite", choices=["claims", "nli"])
+        parser.add_argument("suite", choices=["claims", "roman", "nli"])
         parser.add_argument("--split", default="test", choices=["dev", "test"])
         parser.add_argument("--limit", type=int, default=300, help="XNLI examples per language")
         parser.add_argument("--no-write", action="store_true", help="print only; keep the report as it is")
 
     def handle(self, *args, **options):
-        result = self.claims(options["split"]) if options["suite"] == "claims" else self.nli(options["limit"])
+        result = (
+            self.nli(options["limit"]) if options["suite"] == "nli" else self.claims(options["suite"], options["split"])
+        )
         if options["no_write"] or options["split"] == "dev":
             return
         report = json.loads(REPORT.read_text()) if REPORT.exists() else {}
@@ -63,26 +67,28 @@ class Command(BaseCommand):
         REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
         self.stdout.write(self.style.SUCCESS(f"Wrote {REPORT}"))
 
-    def claims(self, split):
-        with open(DATA / "claims.csv", encoding="utf-8") as f:
+    def claims(self, suite, split):
+        with open(DATA / FILES[suite], encoding="utf-8") as f:
             rows = [r for r in csv.DictReader(f) if r["split"] == split]
-        documents = self.gather(rows, split)
+        read = [self.read(r["claim"]) for r in rows]
+        documents = self.gather(read, suite, split)
         no_web = 0
         details, judged = [], []
-        for row, docs in zip(rows, documents, strict=True):
+        for row, (claim, _), docs in zip(rows, read, documents, strict=True):
             no_web += not any(d.kind == "web" for d in docs)
-            items = checker.judge(row["claim"], docs)
+            items = checker.judge(claim, docs) if claim else []
             verdict, confidence = checker.decide(items)
             details.append({**row, "predicted": verdict, "confidence": confidence})
-            judged.append({**row, "predicted": verdict, "confidence": confidence, "evidence": items})
+            judged.append({**row, "read_as": claim, "predicted": verdict, "confidence": confidence, "evidence": items})
             mark = "ok  " if verdict == row["label"] else "MISS"
             counts = Counter(e["stance"] for e in items)
             self.stdout.write(
                 f"{mark} {row['language']} {row['label']:10} -> {verdict:10} {confidence:.2f} "
                 f"+{counts['supports']} -{counts['contradicts']} ={counts['neutral']}  {row['claim']}"
+                + (f"  [read as: {claim}]" if claim != row["claim"] else "")
             )
         # The evidence behind each verdict, for working out why a claim was missed.
-        (CACHE / f"judged-{split}.json").write_text(json.dumps(judged, ensure_ascii=False, indent=1))
+        (CACHE / f"judged-{suite}-{split}.json").write_text(json.dumps(judged, ensure_ascii=False, indent=1))
         pairs = [(d["label"], d["predicted"]) for d in details]
         result = {
             **summarise(pairs),
@@ -98,16 +104,25 @@ class Command(BaseCommand):
         self.stdout.write(json.dumps({k: v for k, v in result.items() if k != "claims"}, indent=2))
         return result
 
-    def gather(self, rows, split):
+    @staticmethod
+    def read(text):
+        """(claim, language), or (None, None) if the app would refuse to check it. That scores as a miss."""
+        try:
+            return checker.read(text)
+        except roman_urdu.Unreadable:
+            return None, None
+
+    def gather(self, read, suite, split):
         """Search for every claim. Answers are kept on disk, so an interrupted run can be resumed."""
         CACHE.mkdir(exist_ok=True)
-        path = CACHE / f"documents-{split}.json"
+        path = CACHE / f"documents-{suite}-{split}.json"
         known = json.loads(path.read_text()) if path.exists() else {}
-        todo = [r["claim"] for r in rows if r["claim"] not in known]
+        languages = {claim: lang for claim, lang in read if claim}
+        todo = [claim for claim in languages if claim not in known]
         found = {claim: ner.extract(claim) for claim in todo}
 
         def search(claim):
-            return claim, *evidence.collect(claim, found[claim], language.detect(claim))
+            return claim, *evidence.collect(claim, found[claim], languages[claim])
 
         incomplete = []
         evidence.MAX_RETRY_WAIT = 90
@@ -121,7 +136,7 @@ class Command(BaseCommand):
                     path.write_text(json.dumps(known, ensure_ascii=False))
         if incomplete:
             raise CommandError(f"Sources failed for {len(incomplete)} claim(s). Run the command again to retry them.")
-        return [[evidence.Document(**d) for d in known[r["claim"]]] for r in rows]
+        return [[evidence.Document(**d) for d in known.get(claim, [])] for claim, _ in read]
 
     def nli(self, limit):
         import pandas as pd

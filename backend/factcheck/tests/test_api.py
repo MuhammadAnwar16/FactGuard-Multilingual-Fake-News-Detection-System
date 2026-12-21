@@ -6,6 +6,7 @@ from django.test import override_settings
 from rest_framework.test import APITestCase
 
 from factcheck.models import Check
+from factcheck.pipeline.roman_urdu import Unreadable
 
 RESULT = {"claim": "The claim text", "language": "en", "verdict": "FALSE", "confidence": 0.9, "evidence": []}
 FIREBASE = {"FIREBASE_PROJECT_ID": "demo"}
@@ -50,6 +51,13 @@ class ApiTests(APITestCase):
             response = self.client.post("/api/analyze/", {"text": "The claim text"}, format="json", headers=self.alice)
         self.assertEqual(response.status_code, 500)
         self.assertNotIn("secret", str(response.data))
+
+    def test_unreadable_roman_urdu_is_explained(self):
+        with patch("factcheck.views.checker.check", side_effect=Unreadable):
+            response = self.client.post("/api/analyze/", {"text": "Taj Mahal hai"}, format="json", headers=self.alice)
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("Urdu script", response.data["detail"])
+        self.assertEqual(Check.objects.count(), 0)
 
     def test_history_is_private_to_its_owner(self):
         pk = self.analyze(self.alice)[0].data["id"]
